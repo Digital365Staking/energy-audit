@@ -20,20 +20,20 @@
             line-height: 1.6;
             padding: 2rem 1rem;
         }
-        .container { max-width: 1000px; margin: 0 auto; }
+        .container { max-width: 1100px; margin: 0 auto; }
         header {
             text-align: center;
             margin-bottom: 3rem;
             padding-bottom: 1.5rem;
             border-bottom: 1px solid #334155;
         }
-        h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-        .subtitle { color: var(--accent); font-weight: 600; font-size: 1.1rem; }
-        .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
+        h1 { font-size: 2rem; margin-bottom: 0.5rem; letter-spacing: 0.5px; }
+        .subtitle { color: var(--accent); font-weight: 600; font-size: 1.15rem; }
+        .meta { color: var(--muted); font-size: 0.95rem; margin-top: 0.5rem; }
         
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
             gap: 2rem;
         }
         .card {
@@ -42,6 +42,8 @@
             overflow: hidden;
             border: 1px solid #334155;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
         }
         .video-wrapper {
             position: relative;
@@ -66,21 +68,39 @@
             background: transparent;
             cursor: default;
         }
-        .card-body { padding: 1.25rem; }
+        .card-body { padding: 1.25rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
         .badge {
             display: inline-block;
             background: rgba(56, 189, 248, 0.15);
             color: var(--accent);
             font-size: 0.75rem;
             font-weight: 700;
-            padding: 0.2rem 0.6rem;
+            padding: 0.25rem 0.65rem;
             border-radius: 4px;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        h2 { font-size: 1.25rem; margin-bottom: 0.4rem; }
-        p { color: var(--muted); font-size: 0.9rem; }
-        @media (max-width: 500px) {
+        h2 { font-size: 1.2rem; margin-bottom: 0.4rem; color: #fff; }
+        p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.8rem; }
+        .file-id {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: #64748b;
+            background: #0f172a;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            word-break: break-all;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #334155;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 520px) {
             .grid { grid-template-columns: 1fr; }
         }
     </style>
@@ -90,21 +110,40 @@
 <div class="container">
     <header>
         <h1>Adrien FALCONNET</h1>
-        <div class="subtitle">Traducteur & Sous-titreur Audiovisuel (ES / PT > FR)</div>
+        <div class="subtitle">Traducteur & Sous-titreur Audiovisuel (Espagnol / Portugais > Français)</div>
         <div class="meta">Spotting, synchronisation & adaptation culturelle sous Subtitle Edit • Madrid, Espagne</div>
     </header>
 
     <div class="grid">
-        <!-- PROJET 1 -->
+        <!-- PROJET 1A -->
         <div class="card">
             <div class="video-wrapper">
                 <div class="popout-blocker" title="Lecture protégée"></div>
                 <iframe src="https://google.com" allow="autoplay"></iframe>
             </div>
             <div class="card-body">
-                <span class="badge">Espagne • Espagnol > Français</span>
-                <h2>La Moderna</h2>
-                <p>Adaptation des dialogues d'époque, gestion du rythme de lecture (CPS) et sous-titrage incrusté.</p>
+                <div>
+                    <span class="badge">Espagne • Espagnol > Français</span>
+                    <h2>La Moderna — Épisode 237 (Extrait 1)</h2>
+                    <p>Adaptation des dialogues d'époque (espagnol péninsulaire), calibrage de la vitesse de lecture (CPS) et incrustation sous Subtitle Edit.</p>
+                </div>
+                <div class="file-id">ID : 1uTzNOkV1elo_BQuug1F_VldM1DWlTrMT</div>
+            </div>
+        </div>
+
+        <!-- PROJET 1B -->
+        <div class="card">
+            <div class="video-wrapper">
+                <div class="popout-blocker" title="Lecture protégée"></div>
+                <iframe src="https://google.com" allow="autoplay"></iframe>
+            </div>
+            <div class="card-body">
+                <div>
+                    <span class="badge">Espagne • Espagnol > Français</span>
+                    <h2>La Moderna — Épisode 237 (Extrait 2)</h2>
+                    <p>Suite de la séquence dramatique : gestion des enchaînements rapides, respect des changements de plans et fluidité du français.</p>
+                </div>
+                <div class="file-id">ID : 13EDzvQizwaaSheNF2UyGZw_TxOH7Bb9W</div>
             </div>
         </div>
 
@@ -115,9 +154,12 @@
                 <iframe src="https://google.com" allow="autoplay"></iframe>
             </div>
             <div class="card-body">
-                <span class="badge">Mexique • Espagnol > Français</span>
-                <h2>Teresa</h2>
-                <p>Localisation des expressions idiomatiques mexicaines et synchronisation précise des répliques rapides.</p>
+                <div>
+                    <span class="badge">Mexique • Espagnol > Français</span>
+                    <h2>Teresa — Chapitre 1</h2>
+                    <p>Localisation des tournures idiomatiques mexicaines et restitution précise des registres de langue en français.</p>
+                </div>
+                <div class="file-id">ID : 1kmtz1m-4su2GtMJdMS5UadVDaI-ZSyLg</div>
             </div>
         </div>
 
@@ -128,9 +170,12 @@
                 <iframe src="https://google.com" allow="autoplay"></iframe>
             </div>
             <div class="card-body">
-                <span class="badge">Colombie • Espagnol > Français</span>
-                <h2>Sin senos no hay paraíso</h2>
-                <p>Adaptation de l'argot colombien et restitution des registres familiers en français naturel.</p>
+                <div>
+                    <span class="badge">Colombie • Espagnol > Français</span>
+                    <h2>Sin senos no hay paraíso — Chapitre 163 (Partie 2)</h2>
+                    <p>Adaptation de l'argot colombien et des dialogues à fort rythme émotionnel tout en respectant les limites de caractères par ligne.</p>
+                </div>
+                <div class="file-id">ID : 1_MnXH2fg6JttE09X0ijHR-CIkUa2ilWc</div>
             </div>
         </div>
 
@@ -141,9 +186,12 @@
                 <iframe src="https://google.com" allow="autoplay"></iframe>
             </div>
             <div class="card-body">
-                <span class="badge">Pérou • Espagnol > Français</span>
-                <h2>Mi esperanza</h2>
-                <p>Traduction émotionnelle, respect des pauses dramatiques et découpage temporel sous Subtitle Edit.</p>
+                <div>
+                    <span class="badge">Pérou • Espagnol > Français</span>
+                    <h2>Mi esperanza — Extrait</h2>
+                    <p>Traduction et synchronisation d'une fiction péruvienne : découpage temporel précis et respect des pauses narratives.</p>
+                </div>
+                <div class="file-id">ID : 1HwAmee20xthwX8qHKTncNrvFowSDloL-</div>
             </div>
         </div>
 
@@ -154,12 +202,19 @@
                 <iframe src="https://google.com" allow="autoplay"></iframe>
             </div>
             <div class="card-body">
-                <span class="badge">Brésil • Portugais > Français</span>
-                <h2>Coração Acelerado</h2>
-                <p>Adaptation du portugais brésilien vers le français et calibrage de la vitesse de lecture.</p>
+                <div>
+                    <span class="badge">Brésil • Portugais > Français</span>
+                    <h2>Coração Acelerado — Extrait</h2>
+                    <p>Adaptation du portugais brésilien vers le français : gestion des expressions régionales et synchronisation audio.</p>
+                </div>
+                <div class="file-id">ID : 1nUS5-Zcg35WNeC6izzqBQewLDXOZfQxP</div>
             </div>
         </div>
     </div>
+
+    <footer>
+        Contact : adrien.falconnet@digitalenergyaudit.com • +34 644 68 04 46 • Extraits présentés à titre de démonstration professionnelle uniquement.
+    </footer>
 </div>
 
 </body>
