@@ -1,221 +1,37 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Traduction & Sous-titrage — Adrien Falconnet</title>
-    <style>
-        :root {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --accent: #38bdf8;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            padding: 2rem 1rem;
-        }
-        .container { max-width: 1100px; margin: 0 auto; }
-        header {
-            text-align: center;
-            margin-bottom: 3rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid #334155;
-        }
-        h1 { font-size: 2rem; margin-bottom: 0.5rem; letter-spacing: 0.5px; }
-        .subtitle { color: var(--accent); font-weight: 600; font-size: 1.15rem; }
-        .meta { color: var(--muted); font-size: 0.95rem; margin-top: 0.5rem; }
-        
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
-            gap: 2rem;
-        }
-        .card {
-            background: var(--card);
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid #334155;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-        }
-        .video-wrapper {
-            position: relative;
-            width: 100%;
-            padding-top: 56.25%; /* Ratio 16:9 */
-            background: #000;
-        }
-        .video-wrapper iframe {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            border: none;
-        }
-        /* Masque invisible bloquant le bouton Pop-out en haut à droite de Google Drive */
-        .popout-blocker {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 65px;
-            height: 65px;
-            z-index: 10;
-            background: transparent;
-            cursor: default;
-        }
-        .card-body { padding: 1.25rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .badge {
-            display: inline-block;
-            background: rgba(56, 189, 248, 0.15);
-            color: var(--accent);
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 0.25rem 0.65rem;
-            border-radius: 4px;
-            margin-bottom: 0.6rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        h2 { font-size: 1.2rem; margin-bottom: 0.4rem; color: #fff; }
-        p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.8rem; }
-        .file-id {
-            font-family: monospace;
-            font-size: 0.75rem;
-            color: #64748b;
-            background: #0f172a;
-            padding: 0.3rem 0.6rem;
-            border-radius: 4px;
-            word-break: break-all;
-        }
-        footer {
-            text-align: center;
-            margin-top: 3.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid #334155;
-            color: var(--muted);
-            font-size: 0.85rem;
-        }
-        @media (max-width: 520px) {
-            .grid { grid-template-columns: 1fr; }
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Portfolio Adrien Falconnet</title>
 </head>
-<body oncontextmenu="return false;">
+<body style="background:#0f172a; color:#f8fafc; font-family:sans-serif; max-width:800px; margin:0 auto; padding:20px;">
 
-<div class="container">
-    <header>
-        <h1>Adrien FALCONNET</h1>
-        <div class="subtitle">Traducteur & Sous-titreur Audiovisuel (Espagnol / Portugais > Français)</div>
-        <div class="meta">Spotting, synchronisation & adaptation culturelle sous Subtitle Edit • Madrid, Espagne</div>
-    </header>
+<h1>Adrien FALCONNET — Traduction & Sous-titrage (ES / PT > FR)</h1>
+<div id="portfolio"></div>
 
-    <div class="grid">
-        <!-- PROJET 1A -->
-        <div class="card">
-            <div class="video-wrapper">
-                <div class="popout-blocker" title="Lecture protégée"></div>
-                <iframe src="https://google.com" allow="autoplay"></iframe>
-            </div>
-            <div class="card-body">
-                <div>
-                    <span class="badge">Espagne • Espagnol > Français</span>
-                    <h2>La Moderna — Épisode 237 (Extrait 1)</h2>
-                    <p>Adaptation des dialogues d'époque (espagnol péninsulaire), calibrage de la vitesse de lecture (CPS) et incrustation sous Subtitle Edit.</p>
-                </div>
-                <div class="file-id">ID : 1uTzNOkV1elo_BQuug1F_VldM1DWlTrMT</div>
-            </div>
-        </div>
+<script>
+const projets = [
+  { titre: "1. La Moderna — Épisode 237 (Extrait 1)", id: "1uTzNOkV1elo_BQuug1F_VldM1DWlTrMT" },
+  { titre: "2. La Moderna — Épisode 237 (Extrait 2)", id: "13EDzvQizwaaSheNF2UyGZw_TxOH7Bb9W" },
+  { titre: "3. Teresa — Chapitre 1", id: "1kmtz1m-4su2GtMJdMS5UadVDaI-ZSyLg" },
+  { titre: "4. Sin senos no hay paraíso — Chapitre 163", id: "1_MnXH2fg6JttE09X0ijHR-CIkUa2ilWc" },
+  { titre: "5. Mi esperanza — Extrait", id: "1HwAmee20xthwX8qHKTncNrvFowSDloL-" },
+  { titre: "6. Coração Acelerado — Extrait (Brésil)", id: "1nUS5-Zcg35WNeC6izzqBQewLDXOZfQxP" }
+];
 
-        <!-- PROJET 1B -->
-        <div class="card">
-            <div class="video-wrapper">
-                <div class="popout-blocker" title="Lecture protégée"></div>
-                <iframe src="https://google.com" allow="autoplay"></iframe>
-            </div>
-            <div class="card-body">
-                <div>
-                    <span class="badge">Espagne • Espagnol > Français</span>
-                    <h2>La Moderna — Épisode 237 (Extrait 2)</h2>
-                    <p>Suite de la séquence dramatique : gestion des enchaînements rapides, respect des changements de plans et fluidité du français.</p>
-                </div>
-                <div class="file-id">ID : 13EDzvQizwaaSheNF2UyGZw_TxOH7Bb9W</div>
-            </div>
-        </div>
+const container = document.getElementById("portfolio");
+const base = "https://google.com";
 
-        <!-- PROJET 2 -->
-        <div class="card">
-            <div class="video-wrapper">
-                <div class="popout-blocker" title="Lecture protégée"></div>
-                <iframe src="https://google.com" allow="autoplay"></iframe>
-            </div>
-            <div class="card-body">
-                <div>
-                    <span class="badge">Mexique • Espagnol > Français</span>
-                    <h2>Teresa — Chapitre 1</h2>
-                    <p>Localisation des tournures idiomatiques mexicaines et restitution précise des registres de langue en français.</p>
-                </div>
-                <div class="file-id">ID : 1kmtz1m-4su2GtMJdMS5UadVDaI-ZSyLg</div>
-            </div>
-        </div>
-
-        <!-- PROJET 3 -->
-        <div class="card">
-            <div class="video-wrapper">
-                <div class="popout-blocker" title="Lecture protégée"></div>
-                <iframe src="https://google.com" allow="autoplay"></iframe>
-            </div>
-            <div class="card-body">
-                <div>
-                    <span class="badge">Colombie • Espagnol > Français</span>
-                    <h2>Sin senos no hay paraíso — Chapitre 163 (Partie 2)</h2>
-                    <p>Adaptation de l'argot colombien et des dialogues à fort rythme émotionnel tout en respectant les limites de caractères par ligne.</p>
-                </div>
-                <div class="file-id">ID : 1_MnXH2fg6JttE09X0ijHR-CIkUa2ilWc</div>
-            </div>
-        </div>
-
-        <!-- PROJET 4 -->
-        <div class="card">
-            <div class="video-wrapper">
-                <div class="popout-blocker" title="Lecture protégée"></div>
-                <iframe src="https://google.com" allow="autoplay"></iframe>
-            </div>
-            <div class="card-body">
-                <div>
-                    <span class="badge">Pérou • Espagnol > Français</span>
-                    <h2>Mi esperanza — Extrait</h2>
-                    <p>Traduction et synchronisation d'une fiction péruvienne : découpage temporel précis et respect des pauses narratives.</p>
-                </div>
-                <div class="file-id">ID : 1HwAmee20xthwX8qHKTncNrvFowSDloL-</div>
-            </div>
-        </div>
-
-        <!-- PROJET 5 -->
-        <div class="card">
-            <div class="video-wrapper">
-                <div class="popout-blocker" title="Lecture protégée"></div>
-                <iframe src="https://google.com" allow="autoplay"></iframe>
-            </div>
-            <div class="card-body">
-                <div>
-                    <span class="badge">Brésil • Portugais > Français</span>
-                    <h2>Coração Acelerado — Extrait</h2>
-                    <p>Adaptation du portugais brésilien vers le français : gestion des expressions régionales et synchronisation audio.</p>
-                </div>
-                <div class="file-id">ID : 1nUS5-Zcg35WNeC6izzqBQewLDXOZfQxP</div>
-            </div>
-        </div>
+projets.forEach(p => {
+  container.innerHTML += `
+    <h3>${p.titre}</h3>
+    <div style="position:relative; width:100%; padding-top:56.25%; margin-bottom:30px; background:#000;">
+      <div style="position:absolute; top:0; right:0; width:65px; height:65px; z-index:10;"></div>
+      <iframe src="${base}${p.id}/preview" style="position:absolute; top:0; left:0; width:100%; height:100%; border:none;" allow="autoplay"></iframe>
     </div>
-
-    <footer>
-        Contact : adrien.falconnet@digitalenergyaudit.com • +34 644 68 04 46 • Extraits présentés à titre de démonstration professionnelle uniquement.
-    </footer>
-</div>
+  `;
+});
+</script>
 
 </body>
 </html>
