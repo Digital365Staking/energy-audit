@@ -5,20 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio Traduction & Sous-titrage — Adrien Falconnet</title>
 <style>
+  * { box-sizing:border-box; }
   body { background:#0f172a; color:#f8fafc; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width:950px; margin:0 auto; padding:2rem 1rem; line-height:1.6; }
   header { text-align:center; margin-bottom:2.5rem; padding-bottom:1.5rem; border-bottom:1px solid #334155; }
   h1 { margin:0 0 0.5rem 0; font-size:1.9rem; }
   .subtitle { color:#38bdf8; font-weight:600; font-size:1.1rem; }
   .meta { color:#94a3b8; font-size:0.9rem; margin-top:0.4rem; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:2rem; }
-  .card { background:#1e293b; border-radius:12px; overflow:hidden; border:1px solid #334155; }
-  .video-box { position:relative; width:100%; padding-top:56.25%; background:#000; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap:2rem; }
+  .card { background:#1e293b; border-radius:12px; overflow:hidden; border:1px solid #334155; display:flex; flex-direction:column; }
+
+  /* Lecteur plus haut pour que les commandes ne soient pas coupées */
+  .video-box { position:relative; width:100%; aspect-ratio:4 / 3; min-height:320px; background:#000; }
   .video-box iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:none; }
   .blocker { position:absolute; top:0; right:0; width:65px; height:65px; z-index:10; }
-  .info { padding:1.2rem; }
-  .badge { display:inline-block; background:rgba(56,189,248,0.15); color:#38bdf8; font-size:0.75rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.5rem; text-transform:uppercase; }
+
+  /* Plein écran */
+  .video-box:fullscreen { width:100vw; height:100vh; aspect-ratio:auto; }
+  .video-box.pseudo-full { position:fixed; inset:0; width:100%; height:100%; height:100dvh; aspect-ratio:auto; z-index:1000; }
+  .close-full { display:none; position:absolute; top:12px; left:12px; z-index:20; }
+  .video-box:fullscreen .close-full, .video-box.pseudo-full .close-full { display:inline-block; }
+
+  .info { padding:1.2rem; flex:1; display:flex; flex-direction:column; }
+  .badge { align-self:flex-start; background:rgba(56,189,248,0.15); color:#38bdf8; font-size:0.75rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.5rem; text-transform:uppercase; }
   h2 { font-size:1.15rem; margin:0 0 0.4rem 0; }
-  p { color:#94a3b8; font-size:0.9rem; margin:0; }
+  p { color:#94a3b8; font-size:0.9rem; margin:0 0 1rem 0; }
+  .actions { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:auto; }
+  .btn { display:inline-block; font:inherit; font-size:0.85rem; font-weight:600; color:#f8fafc; background:#334155; border:1px solid #475569; border-radius:6px; padding:0.4rem 0.75rem; text-decoration:none; cursor:pointer; }
+  .btn:hover, .btn:focus-visible { border-color:#38bdf8; color:#38bdf8; }
 </style>
 </head>
 <body oncontextmenu="return false;">
@@ -33,32 +46,62 @@
 
 <script>
 const host = ['drive', 'google', 'com'].join('.');
+const lien = id => "https://" + host + "/file/d/" + id;
+
 const projets = [
-  { titre: "La Moderna — Épisode 237 (Extrait 1)", badge: "Espagne • Espagnol > Français", desc: "Adaptation des dialogues d'époque, calibrage de la vitesse de lecture (CPS) et incrustation sous Subtitle Edit.", id: "1uTzNOkV1elo_BQuug1F_VldM1DWlTrMT" },
-  { titre: "La Moderna — Épisode 237 (Extrait 2)", badge: "Espagne • Espagnol > Français", desc: "Suite de la séquence dramatique : gestion des enchaînements rapides et fluidité du français.", id: "13EDzvQizwaaSheNF2UyGZw_TxOH7Bb9W" },
-  { titre: "Teresa — Chapitre 1", badge: "Mexique • Espagnol > Français", desc: "Localisation des tournures idiomatiques mexicaines et restitution des registres de langue.", id: "1kmtz1m-4su2GtMJdMS5UadVDaI-ZSyLg" },
-  { titre: "Sin senos no hay paraíso — Chapitre 163", badge: "Colombie • Espagnol > Français", desc: "Adaptation de l'argot colombien et des dialogues rapides tout en respectant les limites de caractères.", id: "1_MnXH2fg6JttE09X0ijHR-CIkUa2ilWc" },
-  { titre: "Mi esperanza — Extrait", badge: "Pérou • Espagnol > Français", desc: "Traduction et synchronisation d'une fiction péruvienne : découpage temporel précis.", id: "1HwAmee20xthwX8qHKTncNrvFowSDloL-" },
-  { titre: "Coração Acelerado — Extrait", badge: "Brésil • Portugais > Français", desc: "Adaptation du portugais brésilien vers le français et synchronisation audio.", id: "1nUS5-Zcg35WNeC6izzqBQewLDXOZfQxP" }
+  { titre: "La Moderna — Épisode 237 (Extrait 1)", badge: "Espagne • Espagnol > Français", desc: "Adaptation des dialogues d'époque, calibrage de la vitesse de lecture (CPS) et incrustation sous Subtitle Edit.", id: "1uTzNOkV1elo_BQuug1F_VldM1DWlTrMT",
+    langue: "espagnols", vo: "175pK3U9d7CVupSz7PqB1iDCX-XlD296i", fr: "1KDgsPb8Uagf98kD2xduy_BKSaSXzGICe" },
+  { titre: "La Moderna — Épisode 237 (Extrait 2)", badge: "Espagne • Espagnol > Français", desc: "Suite de la séquence dramatique : gestion des enchaînements rapides et fluidité du français.", id: "13EDzvQizwaaSheNF2UyGZw_TxOH7Bb9W",
+    langue: "espagnols", vo: "10r48MDkwiCmzwFDnGkHJts1DtZSu7_LK", fr: "1kxUCkhPo0TjMBityUKYeg045ZTiaDOnX" },
+  { titre: "Teresa — Chapitre 1", badge: "Mexique • Espagnol > Français", desc: "Localisation des tournures idiomatiques mexicaines et restitution des registres de langue.", id: "1kmtz1m-4su2GtMJdMS5UadVDaI-ZSyLg",
+    langue: "espagnols", vo: "1bDzMiNvP9tMFGgD6TeMxw9D4VZNfJLE4", fr: "1pfB_znRfx9aNWP_ERYw3rkHuU4Dj9jKP" },
+  { titre: "Sin senos no hay paraíso — Chapitre 163", badge: "Colombie • Espagnol > Français", desc: "Adaptation de l'argot colombien et des dialogues rapides tout en respectant les limites de caractères.", id: "1_MnXH2fg6JttE09X0ijHR-CIkUa2ilWc",
+    langue: "espagnols", vo: "1Z-PE2x834zHeV7u6MsYUE1SEMstJ1ZjT", fr: "1woru5wM9m0H7J2Z4BH1BZ2qBE4vLEzh-" },
+  { titre: "Mi esperanza — Extrait", badge: "Pérou • Espagnol > Français", desc: "Traduction et synchronisation d'une fiction péruvienne : découpage temporel précis.", id: "1HwAmee20xthwX8qHKTncNrvFowSDloL-",
+    langue: "espagnols", vo: "1_AzwTmbB4GCw7T0VuO7AKmjBNutQMfML", fr: "1WNJ7q8zrp9d8-wH8fiCZVBPGNMqF4goA" },
+  { titre: "Coração Acelerado — Extrait", badge: "Brésil • Portugais > Français", desc: "Adaptation du portugais brésilien vers le français et synchronisation audio.", id: "1nUS5-Zcg35WNeC6izzqBQewLDXOZfQxP",
+    langue: "portugais", vo: "1WBXV_i3o9C3l0BIo_umGRkBX9oHvHLIx", fr: "19uBb6jHlb_hxRWJWsd-kYWxqQFXxT52l" }
 ];
 
 const container = document.getElementById("portfolio");
-projets.forEach(p => {
-  const url = "https://" + host + "/file/d/" + p.id + "/preview";
-  container.innerHTML += `
-    <div class="card">
-      <div class="video-box">
-        <div class="blocker" title="Lecture protégée"></div>
-        <iframe src="${url}" allow="autoplay"></iframe>
-      </div>
-      <div class="info">
-        <span class="badge">${p.badge}</span>
-        <h2>${p.titre}</h2>
-        <p>${p.desc}</p>
+container.innerHTML = projets.map(p => `
+  <div class="card">
+    <div class="video-box">
+      <div class="blocker" title="Lecture protégée"></div>
+      <button type="button" class="btn close-full">✕ Quitter le plein écran</button>
+      <iframe src="${lien(p.id)}/preview" allow="autoplay" title="${p.titre}"></iframe>
+    </div>
+    <div class="info">
+      <span class="badge">${p.badge}</span>
+      <h2>${p.titre}</h2>
+      <p>${p.desc}</p>
+      <div class="actions">
+        <button type="button" class="btn open-full">⛶ Plein écran</button>
+        <a class="btn" href="${lien(p.vo)}/view" target="_blank" rel="noopener">Sous-titres ${p.langue}</a>
+        <a class="btn" href="${lien(p.fr)}/view" target="_blank" rel="noopener">Sous-titres français</a>
       </div>
     </div>
-  `;
+  </div>
+`).join("");
+
+function quitter() {
+  document.querySelectorAll(".pseudo-full").forEach(b => b.classList.remove("pseudo-full"));
+  if (document.fullscreenElement) document.exitFullscreen();
+}
+
+container.addEventListener("click", e => {
+  if (e.target.closest(".open-full")) {
+    const box = e.target.closest(".card").querySelector(".video-box");
+    // Repli pour les navigateurs sans plein écran natif (iPhone notamment)
+    const repli = () => box.classList.add("pseudo-full");
+    if (box.requestFullscreen) box.requestFullscreen().catch(repli);
+    else repli();
+  } else if (e.target.closest(".close-full")) {
+    quitter();
+  }
 });
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") quitter(); });
 </script>
 
 </body>
