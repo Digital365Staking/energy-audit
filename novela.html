@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Traduction & Sous-titrage — Adrien Falconnet</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #334155;
+        }
+        h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .subtitle { color: var(--accent); font-weight: 600; font-size: 1.1rem; }
+        .meta { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #334155;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* Ratio 16:9 */
+            background: #000;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+        }
+        /* Masque invisible bloquant le bouton Pop-out en haut à droite de Google Drive */
+        .popout-blocker {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 65px;
+            height: 65px;
+            z-index: 10;
+            background: transparent;
+            cursor: default;
+        }
+        .card-body { padding: 1.25rem; }
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        h2 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+        p { color: var(--muted); font-size: 0.9rem; }
+        @media (max-width: 500px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div class="container">
+    <header>
+        <h1>Adrien FALCONNET</h1>
+        <div class="subtitle">Traducteur & Sous-titreur Audiovisuel (ES / PT > FR)</div>
+        <div class="meta">Spotting, synchronisation & adaptation culturelle sous Subtitle Edit • Madrid, Espagne</div>
+    </header>
+
+    <div class="grid">
+        <!-- PROJET 1 -->
+        <div class="card">
+            <div class="video-wrapper">
+                <div class="popout-blocker" title="Lecture protégée"></div>
+                <iframe src="https://google.com" allow="autoplay"></iframe>
+            </div>
+            <div class="card-body">
+                <span class="badge">Espagne • Espagnol > Français</span>
+                <h2>La Moderna</h2>
+                <p>Adaptation des dialogues d'époque, gestion du rythme de lecture (CPS) et sous-titrage incrusté.</p>
+            </div>
+        </div>
+
+        <!-- PROJET 2 -->
+        <div class="card">
+            <div class="video-wrapper">
+                <div class="popout-blocker" title="Lecture protégée"></div>
+                <iframe src="https://google.com" allow="autoplay"></iframe>
+            </div>
+            <div class="card-body">
+                <span class="badge">Mexique • Espagnol > Français</span>
+                <h2>Teresa</h2>
+                <p>Localisation des expressions idiomatiques mexicaines et synchronisation précise des répliques rapides.</p>
+            </div>
+        </div>
+
+        <!-- PROJET 3 -->
+        <div class="card">
+            <div class="video-wrapper">
+                <div class="popout-blocker" title="Lecture protégée"></div>
+                <iframe src="https://google.com" allow="autoplay"></iframe>
+            </div>
+            <div class="card-body">
+                <span class="badge">Colombie • Espagnol > Français</span>
+                <h2>Sin senos no hay paraíso</h2>
+                <p>Adaptation de l'argot colombien et restitution des registres familiers en français naturel.</p>
+            </div>
+        </div>
+
+        <!-- PROJET 4 -->
+        <div class="card">
+            <div class="video-wrapper">
+                <div class="popout-blocker" title="Lecture protégée"></div>
+                <iframe src="https://google.com" allow="autoplay"></iframe>
+            </div>
+            <div class="card-body">
+                <span class="badge">Pérou • Espagnol > Français</span>
+                <h2>Mi esperanza</h2>
+                <p>Traduction émotionnelle, respect des pauses dramatiques et découpage temporel sous Subtitle Edit.</p>
+            </div>
+        </div>
+
+        <!-- PROJET 5 -->
+        <div class="card">
+            <div class="video-wrapper">
+                <div class="popout-blocker" title="Lecture protégée"></div>
+                <iframe src="https://google.com" allow="autoplay"></iframe>
+            </div>
+            <div class="card-body">
+                <span class="badge">Brésil • Portugais > Français</span>
+                <h2>Coração Acelerado</h2>
+                <p>Adaptation du portugais brésilien vers le français et calibrage de la vitesse de lecture.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
